@@ -1,0 +1,8 @@
+test_name,username,email,full_name,expected_status,test_category,missing_field
+missing_username,,valid@email.com,Valid Name,422,invalid,username
+missing_email,validuser,,Valid Name,422,invalid,email
+missing_full_name,validuser,valid@email.com,,422,invalid,full_name
+missing_multiple,validuser,,,422,invalid,multiple
+invalid_email_format,validuser,invalid-email,Valid Name,422,invalid,email_format
+empty_username_spaces,"   ",valid@email.com,Valid Name,422,invalid,username
+empty_email_spaces,validuser,"   ",Valid Name,422,invalid,email

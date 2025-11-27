@@ -1,0 +1,52 @@
+FROM jenkins/jenkins:2.462.3-lts
+
+# Install additional plugins
+USER root
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-venv \
+    curl \
+    wget \
+    jq \
+    bc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Switch back to Jenkins user
+USER jenkins
+
+# Install essential Jenkins plugins first
+RUN jenkins-plugin-cli --plugins \
+    workflow-aggregator:596.v02906771c85d \
+    git:5.2.2 \
+    github:1.37.3.1 \
+    pipeline-stage-view:2.34
+
+# Install additional plugins (with error handling)
+RUN jenkins-plugin-cli --plugins \
+    html-publisher:1.32 \
+    build-timeout:1.31 \
+    ws-cleanup:0.45 \
+    timestamper:1.26 \
+    pipeline-utility-steps:2.16.0 \
+    junit:1166.va_436e268e972 \
+    || echo "Some optional plugins failed to install, continuing..."
+
+# Install Allure plugin separately (may require additional dependencies)
+RUN jenkins-plugin-cli --plugins allure-jenkins-plugin:2.32.0 || echo "Allure plugin installation failed, will need manual installation"
+
+# Copy custom configuration (if exists)
+COPY --chown=jenkins:jenkins jenkins.yaml /var/jenkins_home/casc_configs/jenkins.yaml
+
+# Set Java options
+ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false -Xmx2g -XX:+UseG1GC"
+ENV JENKINS_OPTS="--httpPort=8080"
+
+# Expose Jenkins port
+EXPOSE 8080 50000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5m --retries=3 \
+  CMD curl -f http://localhost:8080/login || exit 1

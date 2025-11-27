@@ -1,0 +1,1 @@
+# This file makes the user-service directory a Python package

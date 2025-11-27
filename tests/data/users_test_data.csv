@@ -1,0 +1,11 @@
+test_name,username,email,full_name,expected_status,test_category
+create_valid_user_1,john_doe,john.doe@example.com,John Doe,200,valid
+create_valid_user_2,jane_smith,jane.smith@company.org,Jane Smith,200,valid
+create_valid_user_3,bob_wilson,bob@tech.io,Bob Wilson,200,valid
+create_valid_user_4,alice_brown,alice.brown@startup.co,Alice Brown,200,valid
+create_valid_user_5,charlie_davis,charlie@freelance.net,Charlie Davis,200,valid
+create_special_username,user_123,user123@domain.com,User with Numbers,200,special_chars
+create_long_names,very_long_username_for_testing,verylongemail@verylongdomainname.com,Very Long Full Name for Testing Purposes,200,edge_case
+create_minimal_user,u,u@x.co,U,200,minimal
+create_international,josé_garcía,jose.garcia@español.com,José García,200,international
+create_tech_user,dev_ops,devops@techcorp.ai,DevOps Engineer,200,tech

@@ -1,0 +1,38 @@
+jenkins:
+  systemMessage: "FastAPI Microservices Jenkins Server\n\nConfigured with CI/CD pipelines for automated testing and quality gates."
+  
+  globalNodeProperties:
+    - envVars:
+        env:
+          - key: "PYTHONPATH"
+            value: "/var/jenkins_home/workspace"
+          - key: "JAVA_OPTS"
+            value: "-Xmx2g -XX:+UseG1GC"
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "admin123"
+          
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+tool:
+  git:
+    installations:
+      - name: "Default"
+        home: "/usr/bin/git"
+
+unclassified:
+  location:
+    adminAddress: "admin@fastapi-microservices.local"
+    url: "http://localhost:8080/"
+    
+  timestamper:
+    allPipelines: true
+    
+  htmlPublisher:
+    disableWrapperDisplay: false

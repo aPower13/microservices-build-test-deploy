@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Allure Report</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            margin: 0; 
+            padding: 20px; 
+            font-family: Arial, sans-serif; 
+            background-color: #f5f5f5;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            color: #333; 
+            border-bottom: 2px solid #007bff; 
+            padding-bottom: 10px;
+        }
+        .report-link { 
+            display: inline-block; 
+            background: #007bff; 
+            color: white; 
+            padding: 12px 24px; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            margin: 10px 0; 
+            font-weight: bold;
+        }
+        .report-link:hover { 
+            background: #0056b3; 
+        }
+        .description { 
+            color: #666; 
+            margin: 20px 0; 
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Allure Test Report</h1>
+        <div class="description">
+            This report contains comprehensive test results including API tests and load tests. 
+            Click the link below to view the full interactive report.
+        </div>
+        <p><strong>Generated on:</strong> BUILD_TIMESTAMP</p>
+        <p><strong>Build:</strong> BUILD_NUMBER</p>
+        <a href="index.html" class="report-link">🔍 View Full Allure Report</a>
+    </div>
+</body>
+</html>

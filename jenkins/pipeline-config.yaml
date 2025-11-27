@@ -1,0 +1,69 @@
+# Jenkins Pipeline Configuration
+# This file contains configuration values for the FastAPI microservice pipeline
+
+# Allure Configuration
+allure:
+  version: "2.24.0"
+  install_directory: "jenkins-tools"
+  
+# Service Configuration  
+services:
+  ports:
+    - 8001  # Task Service
+    - 8002  # User Service
+  health_check_timeout: 5
+  startup_wait_time: 10
+  restart_wait_time: 10
+
+# Test Configuration
+tests:
+  api:
+    files:
+      - "tests/test_user_service.py"
+      - "tests/test_task_service.py"
+    exclude_patterns:
+      - "tests/load_tests"
+  
+  load:
+    include_files:
+      - "tests/load_tests/basic_load_test.py"
+      - "tests/load_tests/simple_load_test.py"  
+      - "tests/load_tests/task_service_load.py"
+      - "tests/load_tests/user_service_load.py"
+      - "tests/load_tests/comprehensive_load_test.py"
+      - "tests/load_tests/csv_driven_test.py"
+      - "tests/load_tests/pytest_load_test.py"
+    exclude_keywords:
+      - "quick"
+      - "stress"
+    locust:
+      users: 20
+      spawn_rate: 2
+      duration: "60s"
+
+# Build Configuration
+build:
+  timeout_minutes: 30
+  keep_builds: 10
+  keep_artifacts: 10
+  
+# Report Configuration
+reports:
+  directories:
+    test_reports: "test-reports"
+    allure_results: "allure-results" 
+    allure_report: "allure-report"
+    load_tests: "load-tests"
+  
+  junit_xml: "test-reports/junit-results.xml"
+  coverage_html: "test-reports/coverage"
+  
+# Environment Configuration
+environment:
+  python:
+    warnings_ignore:
+      - "DeprecationWarning"
+      - "UserWarning"
+  
+  jenkins:
+    node_cookie: "dontKillMe"

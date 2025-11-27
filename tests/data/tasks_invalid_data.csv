@@ -1,0 +1,6 @@
+test_name,title,description,expected_status,test_category,missing_field
+missing_title,,Valid description,422,invalid,title
+missing_description,Valid title,,422,invalid,description
+missing_both,,,422,invalid,both
+empty_title_spaces,"   ",Valid description,422,invalid,title
+empty_description_spaces,Valid title,"   ",422,invalid,description

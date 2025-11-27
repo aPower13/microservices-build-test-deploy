@@ -1,0 +1,9 @@
+# Simple configuration for quick testing with configurable think time
+
+# Minimal load test configuration
+load_test_config:
+  think_time: 2.0  # 2 second think time
+  target_users: 20
+  spawn_rate: 5
+  user_service_url: "http://localhost:8000"
+  task_service_url: "http://localhost:8001"

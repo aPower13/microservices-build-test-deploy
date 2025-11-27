@@ -1,0 +1,11 @@
+test_name,title,description,expected_status,test_category
+create_valid_task_1,Learn Python,Complete Python tutorial and exercises,200,valid
+create_valid_task_2,Build API,Create a REST API using FastAPI,200,valid
+create_valid_task_3,Write Tests,Develop comprehensive test suite,200,valid
+create_valid_task_4,Deploy Application,Deploy to cloud platform,200,valid
+create_valid_task_5,Database Setup,Configure PostgreSQL database,200,valid
+create_special_chars,Task with émojis 🚀,Description with special chars: @#$%,200,special_chars
+create_long_title,This is a very long task title that tests the maximum length handling of the API endpoint to ensure it works correctly,Long description for testing purposes,200,edge_case
+create_minimal_task,Buy milk,Get milk from store,200,minimal
+create_urgent_task,Fix production bug,Critical bug in payment system needs immediate attention,200,urgent
+create_research_task,Market Research,Analyze competitor pricing and features for Q4 strategy,200,research
