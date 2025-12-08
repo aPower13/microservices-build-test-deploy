@@ -1,10 +1,12 @@
 #!/bin/bash
 
-# Set the working directory to user-service
-cd /Users/armennovosartov/Projects/fastapi-microservice/user-service
+# Script to start the User Service FastAPI application
 
-# Set PYTHONPATH to include the current directory
-export PYTHONPATH="/Users/armennovosartov/Projects/fastapi-microservice/user-service:$PYTHONPATH"
+# Change to the user-service directory
+cd "$(dirname "$0")"
 
-# Run uvicorn with the virtual environment Python
-/Users/armennovosartov/Projects/fastapi-microservice/.venv/bin/python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
+# Set up the Python path
+export PYTHONPATH="$(pwd):$PYTHONPATH"
+
+# Start the FastAPI application with uvicorn
+exec ../.venv/bin/python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8002

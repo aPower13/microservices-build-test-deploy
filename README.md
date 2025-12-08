@@ -27,8 +27,8 @@ This is a production-ready FastAPI microservices demonstration project that show
 
 ### 1. Setup Environment
 ```bash
-git clone https://github.com/aPower13/Microservices.git
-cd fastapi-microservice
+git clone https://github.com/aPower13/microservices-build-test-deploy.git
+cd microservices-build-test-deploy
 
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
@@ -122,7 +122,7 @@ pytest tests/ --cov=user-service/app --cov=task-service/app
 ## 📁 Project Structure
 
 ```
-📁 fastapi-microservice/
+📁 microservices-build-test-deploy/
 ├── 📄 README.md                           # Main project documentation
 ├── 📁 user-service/                       # User management microservice
 ├── 📁 task-service/                       # Task management microservice
